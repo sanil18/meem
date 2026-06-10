@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jahura Akter Meem — Portfolio</title>
+<meta name="description" content="Jahura Akter Meem — knowledge management and communications professional. Research, policy briefs, documentation systems, and evidence-based storytelling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --paper: #FAFAF7;
+    --ink: #16161A;
+    --grey: #62625C;
+    --line: #16161A;
+    --line-soft: rgba(22,22,26,0.14);
+    --red: #D5232A;
+    --red-soft: #FBEAEA;
+    --display: 'Archivo', sans-serif;
+    --body: 'Public Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: var(--body); font-size: 15.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ───── SCROLL PROGRESS ───── */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: var(--red); z-index: 200;
+  }
+
+  /* ───── NAV ───── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,250,247,0.92); backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .brand { font-family: var(--mono); font-size: 13px; font-weight: 500; }
+  .brand b { color: var(--red); font-weight: 500; }
+  nav ul { list-style: none; display: flex; gap: 26px; }
+  nav ul a {
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--grey); transition: color .15s;
+  }
+  nav ul a:hover { color: var(--red); }
+  @media (max-width: 760px) { nav ul { display: none; } }
+
+  /* ───── HERO ───── */
+  #hero { border-bottom: 2px solid var(--line); position: relative; overflow: hidden; }
+  #hero .wrap { padding-top: 76px; padding-bottom: 0; position: relative; }
+  .doc-ref {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--grey); margin-bottom: 44px;
+  }
+  .doc-ref .dot { color: var(--red); animation: blink 2.4s infinite; }
+  @keyframes blink { 0%,100% {opacity:1} 50% {opacity:.25} }
+  #hero h1 {
+    font-family: var(--display);
+    font-size: clamp(44px, 8.5vw, 96px);
+    font-weight: 750; font-stretch: 112%;
+    line-height: 0.98; letter-spacing: -0.025em;
+    text-transform: uppercase;
+    max-width: 18ch;
+  }
+  #hero h1 .line { display: block; overflow: hidden; }
+  #hero h1 .line span { display: inline-block; transform: translateY(110%); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+  #hero h1 .line:nth-child(2) span { animation-delay: .12s; }
+  @keyframes rise { to { transform: translateY(0); } }
+  #hero h1 em { font-style: normal; color: var(--red); }
+  .hero-sub {
+    max-width: 560px; margin-top: 28px; font-size: 17px;
+    font-weight: 300; line-height: 1.65;
+    opacity: 0; animation: fadeUp .8s ease .45s forwards;
+  }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
+  .hero-sub b { font-weight: 600; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 36px 0 56px; opacity: 0; animation: fadeUp .8s ease .6s forwards; }
+  .btn {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 13px 26px;
+    border: 2px solid var(--line); transition: all .18s; position: relative;
+  }
+  .btn-fill { background: var(--ink); color: var(--paper); }
+  .btn-fill:hover { background: var(--red); border-color: var(--red); transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
+  .btn-line:hover { background: var(--red-soft); border-color: var(--red); color: var(--red); transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--red); }
+
+  /* hero meta table */
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 2px solid var(--line);
+  }
+  .meta-cell { padding: 18px 18px 24px 0; border-right: 1px solid var(--line-soft); opacity: 0; }
+  .meta-cell.in { animation: fadeUp .6s ease forwards; }
+  .meta-cell:nth-child(2).in { animation-delay: .1s; } .meta-cell:nth-child(3).in { animation-delay: .2s; } .meta-cell:nth-child(4).in { animation-delay: .3s; }
+  .meta-cell:last-child { border-right: none; }
+  .meta-cell + .meta-cell { padding-left: 18px; }
+  .meta-k {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--red); margin-bottom: 5px;
+  }
+  .meta-v { font-size: 13.5px; font-weight: 500; line-height: 1.45; }
+  @media (max-width: 760px) {
+    .meta-grid { grid-template-columns: 1fr 1fr; }
+    .meta-cell { border-right: none; border-bottom: 1px solid var(--line-soft); padding-left: 0 !important; }
+  }
+
+  /* ───── MARQUEE STRIP ───── */
+  .marquee {
+    border-bottom: 2px solid var(--line);
+    background: var(--ink); color: var(--paper);
+    overflow: hidden; white-space: nowrap; padding: 13px 0;
+  }
+  .marquee-track { display: inline-block; animation: scroll 28s linear infinite; }
+  .marquee span {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em;
+    text-transform: uppercase; padding: 0 28px;
+  }
+  .marquee span::after { content: '●'; color: var(--red); margin-left: 56px; font-size: 8px; vertical-align: middle; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ───── SECTION SCAFFOLD ───── */
+  section { border-bottom: 2px solid var(--line); }
+  section .wrap { padding-top: 76px; padding-bottom: 84px; }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 18px;
+    margin-bottom: 48px; flex-wrap: wrap;
+  }
+  .sec-no {
+    font-family: var(--mono); font-size: 13px; color: var(--red);
+    letter-spacing: 0.05em; font-weight: 500;
+  }
+  .sec-title {
+    font-family: var(--display); font-weight: 720; font-stretch: 108%;
+    font-size: clamp(26px, 4.5vw, 40px); letter-spacing: -0.015em;
+    text-transform: uppercase; line-height: 1.05;
+  }
+  .sec-note { font-size: 13.5px; color: var(--grey); margin-left: auto; max-width: 320px; }
+  @media (max-width: 700px) { .sec-note { margin-left: 0; } }
+
+  /* ───── 01 PROFILE ───── */
+  .profile-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: start; }
+  @media (max-width: 820px) { .profile-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .profile-text p { font-size: 16.5px; font-weight: 300; line-height: 1.75; }
+  .profile-text p + p { margin-top: 18px; }
+  .profile-text b { font-weight: 600; }
+  .profile-text mark { background: linear-gradient(transparent 62%, var(--red-soft) 62%); color: inherit; }
+  .stat-stack { border-top: 2px solid var(--line); }
+  .stat-row {
+    display: flex; align-items: baseline; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .stat-num {
+    font-family: var(--display); font-weight: 750; font-stretch: 110%;
+    font-size: 36px; line-height: 1; color: var(--red); min-width: 100px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-num .suffix { font-size: 22px; }
+  .stat-label { font-size: 13px; color: var(--grey); line-height: 1.5; }
+
+  /* ───── 02 EXPERIENCE ───── */
+  .exp-list { border-top: 2px solid var(--line); }
+  .exp-item {
+    display: grid; grid-template-columns: 150px 1fr; gap: 28px;
+    padding: 30px 0 34px; border-bottom: 1px solid var(--line-soft);
+    transition: background .2s, padding-left .2s;
+  }
+  .exp-item:hover { background: #fff; padding-left: 10px; }
+  @media (max-width: 700px) { .exp-item { grid-template-columns: 1fr; gap: 8px; } }
+  .exp-when { font-family: var(--mono); font-size: 12px; color: var(--grey); letter-spacing: 0.04em; padding-top: 4px; }
+  .exp-role { font-family: var(--display); font-weight: 660; font-stretch: 105%; font-size: 19px; letter-spacing: -0.01em; }
+  .exp-org { font-size: 13.5px; color: var(--red); font-weight: 500; margin: 2px 0 12px; }
+  .exp-body { font-size: 14px; font-weight: 300; line-height: 1.7; }
+  .exp-body ul { list-style: none; margin-top: 8px; }
+  .exp-body li { padding-left: 18px; position: relative; margin-bottom: 7px; color: var(--grey); }
+  .exp-body li::before { content: '—'; position: absolute; left: 0; color: var(--red); }
+
+  /* ───── 03 KNOWLEDGE PRODUCTS ───── */
+  .pub-register { border-top: 2px solid var(--line); counter-reset: pub; }
+  .pub-row {
+    display: grid; grid-template-columns: 44px 150px 1fr 140px; gap: 20px;
+    padding: 22px 0; border-bottom: 1px solid var(--line-soft); align-items: baseline;
+    transition: background .2s;
+  }
+  .pub-row:hover { background: #fff; }
+  .pub-row::before {
+    counter-increment: pub; content: counter(pub, decimal-leading-zero);
+    font-family: var(--mono); font-size: 12px; color: var(--grey);
+  }
+  @media (max-width: 800px) { .pub-row { grid-template-columns: 44px 1fr; } .pub-venue { grid-column: 2; text-align: left !important; } .pub-type { grid-column: 2; } }
+  .pub-type {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--paper); background: var(--ink);
+    padding: 4px 10px; display: inline-block; justify-self: start;
+  }
+  .pub-type.brief { background: var(--red); }
+  .pub-title { font-size: 15px; font-weight: 400; line-height: 1.55; }
+  .pub-venue { font-family: var(--mono); font-size: 11.5px; color: var(--grey); text-align: right; }
+
+  /* ───── 04 TOOLKIT ───── */
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+  @media (max-width: 700px) { .skills-grid { grid-template-columns: 1fr; } }
+  .skill-block { padding: 22px 0; border-top: 2px solid var(--line); }
+  .skill-block h3 {
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--red); margin-bottom: 14px; font-weight: 500;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 13px; padding: 7px 14px;
+    border: 1px solid var(--line); background: #fff;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .chip:hover { transform: translate(-2px,-2px); box-shadow: 3px 3px 0 var(--red); }
+  .chip.hot { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* ───── 05 RECOGNITION ───── */
+  .award-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 2px solid var(--line); border-left: 2px solid var(--line); }
+  @media (max-width: 700px) { .award-grid { grid-template-columns: 1fr; } }
+  .award-card {
+    padding: 26px 26px 30px; border-right: 2px solid var(--line); border-bottom: 2px solid var(--line);
+    transition: background .2s;
+  }
+  .award-card:hover { background: var(--red-soft); }
+  .award-year { font-family: var(--mono); font-size: 11px; color: var(--red); letter-spacing: 0.08em; margin-bottom: 8px; }
+  .award-card h3 { font-family: var(--display); font-weight: 660; font-stretch: 105%; font-size: 17px; margin-bottom: 6px; line-height: 1.25; }
+  .award-card p { font-size: 13px; color: var(--grey); line-height: 1.6; }
+
+  /* ───── 06 COMMUNITY ───── */
+  .comm-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  @media (max-width: 800px) { .comm-grid { grid-template-columns: 1fr; } }
+  .comm-card { border-top: 2px solid var(--line); padding-top: 20px; }
+  .comm-card h3 { font-family: var(--display); font-weight: 660; font-stretch: 105%; font-size: 17px; line-height: 1.3; margin-bottom: 4px; }
+  .comm-when { font-family: var(--mono); font-size: 11px; color: var(--red); letter-spacing: 0.06em; margin-bottom: 10px; }
+  .comm-card p { font-size: 13.5px; color: var(--grey); line-height: 1.65; }
+
+  /* ───── 07 LANGUAGES ───── */
+  .lang-band { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  @media (max-width: 700px) { .lang-band { grid-template-columns: 1fr; gap: 28px; } }
+  .lang-name { font-family: var(--display); font-weight: 700; font-stretch: 108%; font-size: 26px; text-transform: uppercase; letter-spacing: -0.01em; }
+  .lang-detail { font-family: var(--mono); font-size: 12.5px; color: var(--grey); margin-top: 6px; line-height: 1.8; }
+  .ielts-bar { display: flex; margin-top: 14px; border: 2px solid var(--line); }
+  .ielts-seg { flex: 1; padding: 10px 6px; text-align: center; border-right: 1px solid var(--line-soft); }
+  .ielts-seg:last-child { border-right: none; }
+  .ielts-seg .v { font-family: var(--display); font-weight: 720; font-size: 20px; color: var(--red); }
+  .ielts-seg .k { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); }
+
+  /* ───── 08 CONTACT ───── */
+  #contact { background: var(--ink); color: var(--paper); border-bottom: none; }
+  #contact .sec-no { color: var(--red); }
+  #contact .sec-title { color: var(--paper); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-lede { font-size: 17px; font-weight: 300; line-height: 1.7; color: rgba(250,250,247,0.85); max-width: 460px; }
+  .contact-list { border-top: 1px solid rgba(250,250,247,0.25); }
+  .contact-row {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding: 15px 0; border-bottom: 1px solid rgba(250,250,247,0.18); font-size: 14px;
+  }
+  .contact-row .k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red); }
+  .contact-row a { color: var(--paper); border-bottom: 1px solid rgba(250,250,247,0.35); transition: border-color .15s; }
+  .contact-row a:hover { border-color: var(--red); }
+  footer { background: var(--ink); }
+  footer .wrap {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    padding: 22px 24px; border-top: 1px solid rgba(250,250,247,0.18);
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: rgba(250,250,247,0.45);
+  }
+
+  /* ───── LAZY SCROLL REVEALS ───── */
+  .reveal { opacity: 0; transform: translateY(26px); filter: blur(3px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease; }
+  .reveal.in { opacity: 1; transform: none; filter: none; }
+  .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal-left.in { opacity: 1; transform: none; }
+  /* staggered children */
+  .stagger > * { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .stagger.in > * { opacity: 1; transform: none; }
+  .stagger.in > *:nth-child(1) { transition-delay: 0s; }
+  .stagger.in > *:nth-child(2) { transition-delay: .08s; }
+  .stagger.in > *:nth-child(3) { transition-delay: .16s; }
+  .stagger.in > *:nth-child(4) { transition-delay: .24s; }
+  .stagger.in > *:nth-child(5) { transition-delay: .32s; }
+  .stagger.in > *:nth-child(6) { transition-delay: .4s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .reveal-left, .stagger > *, .meta-cell, .hero-sub, .cta-row { opacity: 1 !important; transform: none !important; filter: none !important; }
+    #hero h1 .line span { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">JAHURA AKTER MEEM <b>/</b> PORTFOLIO</div>
+    <ul>
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#products">Work</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="hero">
+  <div class="wrap">
+    <div class="doc-ref">
+      <span>Digital Portfolio <span class="dot">●</span> 2026</span>
+      <span>Sylhet, Bangladesh</span>
+      <span>Knowledge Management &amp; Communications</span>
+    </div>
+    <h1>
+      <span class="line"><span>Knowledge, <em>captured.</em></span></span>
+      <span class="line"><span>Evidence, <em>told.</em></span></span>
+    </h1>
+    <p class="hero-sub">I turn complex research and field realities into <b>policy briefs, evidence reports, and stories</b> that move people — backed by documentation systems that make knowledge findable, consistent, and reusable.</p>
+    <div class="cta-row">
+      <a class="btn btn-fill" href="#products">View my work</a>
+      <a class="btn btn-line" href="#contact">Get in touch</a>
+    </div>
+    <div class="meta-grid">
+      <div class="meta-cell">
+        <div class="meta-k">Currently</div>
+        <div class="meta-v">Knowledge management &amp; communications professional · open to opportunities</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-k">Background</div>
+        <div class="meta-v">MSc Physics, SUST · Applied climate &amp; disaster-risk research</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-k">Global exposure</div>
+        <div class="meta-v">U.S. Dept. of State Alumna · YSALI 2026 Fellow · AGU &amp; AMS presenter</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-k">Languages</div>
+        <div class="meta-v">English (IELTS 7.5) · Bengali (native)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Policy Briefs</span><span>Evidence Reports</span><span>Documentation Systems</span><span>Field Storytelling</span><span>Editorial Leadership</span><span>Data Visualisation</span><span>Community Outreach</span>
+    <span>Policy Briefs</span><span>Evidence Reports</span><span>Documentation Systems</span><span>Field Storytelling</span><span>Editorial Leadership</span><span>Data Visualisation</span><span>Community Outreach</span>
+  </div>
+</div>
+
+<!-- 01 PROFILE -->
+<section id="profile">
+  <div class="wrap">
+    <div class="sec-head reveal-left">
+      <span class="sec-no">01</span>
+      <h2 class="sec-title">Profile</h2>
+      <p class="sec-note">Researcher by training, communicator by practice — at home between field data and the final report.</p>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-text reveal">
+        <p>I am a knowledge management and communications professional with a foundation in <b>applied research and data analysis</b>. Across multi-year research projects, I owned the full documentation cycle — building structured workflows for multi-source field and meteorological data, enforcing consistent formats, and turning raw evidence into <mark>outputs people can actually use</mark>.</p>
+        <p>My work spans a <b>policy communication brief on cyclone forecast communication</b> affecting 50 million coastal residents, evidence reports linking forecast delivery to livelihoods that support 41% of Bangladesh's labour force, and conference briefs presented to mixed technical and non-technical audiences at <b>AGU and AMS international meetings</b>.</p>
+        <p>Alongside research, I bring nearly a decade of <b>community outreach and editorial leadership</b> — from co-founding a grassroots initiative in Sylhet to running the editorial workflow of a U.S. university journal. I understand both sides of development communication: the rigour the evidence demands, and the clarity the audience deserves.</p>
+      </div>
+      <div class="stat-stack stagger">
+        <div class="stat-row"><div class="stat-num" data-count="5">0</div><div class="stat-label">Knowledge products presented at international venues (AGU, AMS, UPC)</div></div>
+        <div class="stat-row"><div class="stat-num" data-count="17">0</div><div class="stat-label">Extreme-rainfall case files documented in standardised formats for publication</div></div>
+        <div class="stat-row"><div class="stat-num" data-count="35" data-suffix="y">0</div><div class="stat-label">Span of meteorological records (1990–2025) compiled into a structured archive</div></div>
+        <div class="stat-row"><div class="stat-num" data-count="205" data-suffix="+">0</div><div class="stat-label">Families reached through relief coordination and fundraising communications</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal-left">
+      <span class="sec-no">02</span>
+      <h2 class="sec-title">Experience</h2>
+      <p class="sec-note">Research documentation, editorial leadership, and coordination.</p>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-item reveal">
+        <div class="exp-when">2024 – 2026</div>
+        <div>
+          <div class="exp-role">Research Assistant / Co-Author</div>
+          <div class="exp-org">Disaster Risk Communication &amp; Climate Vulnerability · Shahjalal University of Science and Technology</div>
+          <div class="exp-body">
+            <ul>
+              <li>Produced a policy communication brief evaluating BMD's cyclone forecast frameworks and their socioeconomic impact on 50 million coastal residents — presented at the AGU Fall Meeting 2024.</li>
+              <li>Wrote a structured evidence report quantifying effective forecast delivery's protective impact on agriculture — supporting 41% of the labour force and 15% of GDP.</li>
+              <li>Developed and maintained documentation workflows for multi-source field and meteorological data, ensuring consistent formatting and retrieval across all outputs.</li>
+              <li>Translated complex atmospheric and socioeconomic findings into policy-relevant briefs for development partners and government stakeholders.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-when">2025</div>
+        <div>
+          <div class="exp-role">Research Assistant / Co-Author</div>
+          <div class="exp-org">Winter Climate Variability &amp; Atmospheric Teleconnections · SUST</div>
+          <div class="exp-body">
+            <ul>
+              <li>Compiled ERA5 meteorological datasets (1990–2025) into a structured archive used for documentation, analysis workflows, and publication outputs.</li>
+              <li>Co-authored a conference brief on coldwave variability, presented at AGU Fall Meeting 2025 to a mixed technical and non-technical audience.</li>
+              <li>Produced a statistical summary report revealing a 40% reduction in cold extremes — used for evidence-based stakeholder reporting.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-when">2025</div>
+        <div>
+          <div class="exp-role">Research Assistant / Co-Author</div>
+          <div class="exp-org">Synoptic Analysis of Extreme Monsoon Rainfall · SUST</div>
+          <div class="exp-body">
+            <ul>
+              <li>Integrated radar (BMD, IMD), EUMETSAT satellite imagery, and gridded precipitation products into a standardised documentation format.</li>
+              <li>Created structured case documentation for 17 extreme rainfall events — output used for a research publication and the 105th AMS Annual Meeting 2025 brief.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-when">Apr 2023 – Apr 2024</div>
+        <div>
+          <div class="exp-role">General Editor</div>
+          <div class="exp-org">The Peacock's Feet · Georgia College &amp; State University, USA</div>
+          <div class="exp-body">
+            <ul>
+              <li>Led the editorial documentation workflow of a student-run art and literature journal — submission intake, content editing, revision coordination, and final publication.</li>
+              <li>Coordinated contributors and the editorial team to uphold documentation standards, quality control, and publication timelines.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 03 KNOWLEDGE PRODUCTS -->
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head reveal-left">
+      <span class="sec-no">03</span>
+      <h2 class="sec-title">Knowledge Products</h2>
+      <p class="sec-note">A register of briefs and reports authored or co-authored for international audiences.</p>
+    </div>
+    <div class="pub-register stagger">
+      <div class="pub-row">
+        <span class="pub-type brief">Policy Brief</span>
+        <span class="pub-title">Analyzing the Impact of Effective Cyclone Forecast Communication on Bangladesh's Socioeconomic Outcomes</span>
+        <span class="pub-venue">AGU Fall Meeting 2024</span>
+      </div>
+      <div class="pub-row">
+        <span class="pub-type">Conference Brief</span>
+        <span class="pub-title">Lightning Fatalities in Bangladesh: Socioeconomic Vulnerabilities and Policy Gaps</span>
+        <span class="pub-venue">106th AMS Annual Meeting 2026</span>
+      </div>
+      <div class="pub-row">
+        <span class="pub-type">Conference Brief</span>
+        <span class="pub-title">Understanding Coldwave Variability in Bangladesh in Relation to Large-Scale Atmospheric–Oceanic Oscillations</span>
+        <span class="pub-venue">AGU Fall Meeting 2025</span>
+      </div>
+      <div class="pub-row">
+        <span class="pub-type">Conference Brief</span>
+        <span class="pub-title">Understanding the Meteorological Conditions Leading to Extreme 24-Hour Rainfall Events Exceeding 300&nbsp;mm in Bangladesh</span>
+        <span class="pub-venue">105th AMS Annual Meeting 2025</span>
+      </div>
+      <div class="pub-row">
+        <span class="pub-type">Technical Report</span>
+        <span class="pub-title">Dynamics of Banana Effects in Penalty Kicks — Bronze Medal</span>
+        <span class="pub-venue">University Physics Competition 2023</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TOOLKIT -->
+<section id="toolkit">
+  <div class="wrap">
+    <div class="sec-head reveal-left">
+      <span class="sec-no">04</span>
+      <h2 class="sec-title">Toolkit</h2>
+      <p class="sec-note">Core strengths highlighted in black.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block reveal">
+        <h3>Communication &amp; Documentation</h3>
+        <div class="chips">
+          <span class="chip hot">Report writing</span>
+          <span class="chip hot">Content development</span>
+          <span class="chip hot">Policy brief writing</span>
+          <span class="chip hot">Editorial coordination</span>
+          <span class="chip hot">Stakeholder communication</span>
+          <span class="chip">Storytelling for mixed audiences</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h3>Design &amp; Office Tools</h3>
+        <div class="chips">
+          <span class="chip hot">Canva</span>
+          <span class="chip hot">MS Word</span>
+          <span class="chip hot">MS Excel</span>
+          <span class="chip hot">MS PowerPoint</span>
+          <span class="chip">HTML</span>
+          <span class="chip">Data visualisation</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h3>Data &amp; Evidence</h3>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">R</span>
+          <span class="chip">Matlab</span>
+          <span class="chip">ERA5 Reanalysis</span>
+          <span class="chip">NetCDF data</span>
+          <span class="chip">Climate diagnostics</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h3>Ways of Working</h3>
+        <div class="chips">
+          <span class="chip hot">Deadline-driven teamwork</span>
+          <span class="chip">Field data collection</span>
+          <span class="chip">Time management</span>
+          <span class="chip">Problem-solving</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 RECOGNITION -->
+<section id="recognition">
+  <div class="wrap">
+    <div class="sec-head reveal-left">
+      <span class="sec-no">05</span>
+      <h2 class="sec-title">Recognition</h2>
+    </div>
+    <div class="award-grid stagger">
+      <div class="award-card">
+        <div class="award-year">2026</div>
+        <h3>YSALI Fellow — Cohort 1</h3>
+        <p>Young South Asian Leadership Initiative: 14-day leadership and professional development workshop in the USA.</p>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2022 — Present</div>
+        <h3>U.S. Department of State Alumna</h3>
+        <p>Global Undergraduate Exchange Scholar — academic exchange semester at Georgia College &amp; State University, Spring 2022.</p>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2023</div>
+        <h3>Bronze Medal — University Physics Competition</h3>
+        <p>International competition recognising analytical and scientific problem-solving.</p>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2023</div>
+        <h3>Finalist — Youth Environmental Initiative</h3>
+        <p>Selected as a national finalist, Bangladesh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 COMMUNITY -->
+<section id="community">
+  <div class="wrap">
+    <div class="sec-head reveal-left">
+      <span class="sec-no">06</span>
+      <h2 class="sec-title">Community &amp; Leadership</h2>
+      <p class="sec-note">A decade of grassroots outreach in Sylhet and beyond.</p>
+    </div>
+    <div class="comm-grid stagger">
+      <div class="comm-card">
+        <h3>Swapnadorsho</h3>
+        <div class="comm-when">Co-founder &amp; Joint Organizing Secretary · 2016 – Present</div>
+        <p>Organised an inter-school quiz for 80+ students, coordinated relief to 205 families and 1,500+ clothing items across 10 areas, and produced fundraising communications raising 48,000+ BDT for Sunamganj flood victims.</p>
+      </div>
+      <div class="comm-card">
+        <h3>CAM-SUST</h3>
+        <div class="comm-when">Field Education Secretary → Organizing Secretary · 2019 – 2022</div>
+        <p>Coordinated field education visits and astronomy outreach presentations for school students; managed event documentation, monthly meeting records, and organising-week reports.</p>
+      </div>
+      <div class="comm-card">
+        <h3>Science Outreach Volunteer</h3>
+        <div class="comm-when">SUST Astro Carnival &amp; Bangladesh Physics Olympiad · 2019</div>
+        <p>Supported public communication for the Astro Carnival; assisted competition logistics and workshop documentation for the Bangladesh Physics Olympiad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 LANGUAGES -->
+<section id="languages">
+  <div class="wrap">
+    <div class="sec-head reveal-left">
+      <span class="sec-no">07</span>
+      <h2 class="sec-title">Languages</h2>
+    </div>
+    <div class="lang-band reveal">
+      <div>
+        <div class="lang-name">English</div>
+        <div class="lang-detail">IELTS Overall 7.5</div>
+        <div class="ielts-bar">
+          <div class="ielts-seg"><div class="v">8.5</div><div class="k">Listening</div></div>
+          <div class="ielts-seg"><div class="v">8.0</div><div class="k">Reading</div></div>
+          <div class="ielts-seg"><div class="v">6.5</div><div class="k">Speaking</div></div>
+          <div class="ielts-seg"><div class="v">6.5</div><div class="k">Writing</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="lang-name">Bengali</div>
+        <div class="lang-detail">Native proficiency — field interviews, community communication, and bilingual content development.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal-left">
+      <span class="sec-no">08</span>
+      <h2 class="sec-title">Contact</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <p class="contact-lede">Whether it's research communication, knowledge management, or development storytelling — I'm always open to conversations about meaningful work. Let's connect.</p>
+      <div class="contact-list">
+        <div class="contact-row"><span class="k">Email</span><a href="mailto:098meemjahura@gmail.com">098meemjahura@gmail.com</a></div>
+        <div class="contact-row"><span class="k">Phone</span><span>+880 1760 635 949</span></div>
+        <div class="contact-row"><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/jahura-akter-meem-753448164" target="_blank" rel="noopener">jahura-akter-meem</a></div>
+        <div class="contact-row"><span class="k">Location</span><span>Sylhet, Bangladesh — open to relocation &amp; field travel</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Jahura Akter Meem — Digital Portfolio</span>
+    <span>Designed as a knowledge product · 2026</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll progress bar */
+  const bar = document.getElementById('progress');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+    bar.style.width = pct + '%';
+  };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* lazy scroll reveals */
+  const targets = document.querySelectorAll('.reveal, .reveal-left, .stagger, .meta-cell');
+  if (reduced || !('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(el => io.observe(el));
+  }
+
+  /* animated stat counters */
+  const counters = document.querySelectorAll('.stat-num[data-count]');
+  const runCounter = (el) => {
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    if (reduced) { el.innerHTML = (target < 10 ? '0' + target : target) + (suffix ? '<span class="suffix">' + suffix + '</span>' : ''); return; }
+    const dur = 1200; const start = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(eased * target);
+      el.innerHTML = (target < 10 ? String(val).padStart(2, '0') : val) + (suffix ? '<span class="suffix">' + suffix + '</span>' : '');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (reduced || !('IntersectionObserver' in window)) {
+    counters.forEach(runCounter);
+  } else {
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { runCounter(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    counters.forEach(el => cio.observe(el));
+  }
+})();
+</script>
+
+</body>
+</html>
